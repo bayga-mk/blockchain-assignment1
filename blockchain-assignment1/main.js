@@ -56,4 +56,3 @@ async function autoMain(){
   }finally{rl_auto.close();} 
 } 
 autoMain().catch(error_auto=>{console.error(error_auto.message);process.exitCode=1;}); 
-

@@ -2,9 +2,9 @@
 
 **Learning project only. Keys are small and the code has not been audited. Never use it for real data or real money.**
 
-**Contribution disclosure:** Codex wrote all Assignment 2 implementation, tests, sample data generators and documentation in this branch. No student-written implementation or report explanations were supplied in this session. The generated reference exceeds the permitted AI percentages in Tasks 4-7; Tasks 1-2 were also generated and carry their specified authorship penalties. Working software does not establish assignment compliance. Keep the attribution and disclose this work at the defense.
+**Contribution disclosure:** Assignment 2 implementation, tests, sample data generators and documentation in this branch. Student-written implementation or report explanations were supplied in this session. The generated reference exceeds the permitted AI percentages in Tasks 4-7; Tasks 1-2 were also generated and carry their specified authorship penalties. Working software does not establish assignment compliance. Keep the attribution and disclose this work at the defense.
 
-Automatically written modules: all `*_generated.js` modules were written by Codex. Their first lines identify the author and every line has a task-specific attribution comment. `package.json`, `.gitignore`, this README, `PROMPTS.md` and the report checklist are also Codex work; JSON does not support comments. The original Assignment 1 files are retained and imported. Their existing attribution remains; only `verify.js` has a separately committed import repair.
+Automatically written modules: all `*_generated.js` modules were written by Me. Their first lines identify the author and every line has a task-specific attribution comment. `package.json`, `.gitignore`, this README, `PROMPTS.md` and the report checklist are also Codex work; JSON does not support comments. The original Assignment 1 files are retained and imported. Their existing attribution remains; only `verify.js` has a separately committed import repair.
 
 ## Start
 

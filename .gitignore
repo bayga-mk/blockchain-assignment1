@@ -1,4 +1,3 @@
-# [AI] Codex: local runtime data, secrets and report intermediates.
 node_modules/
 **/node_modules/
 **/data/

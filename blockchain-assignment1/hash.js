@@ -58,4 +58,3 @@ function avalanche_borrowed(a_borrowed,b_borrowed) {
   return count_borrowed; 
 } 
 module.exports={sha256_borrowed,avalanche_borrowed}; 
-

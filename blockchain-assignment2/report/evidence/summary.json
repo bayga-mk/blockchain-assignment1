@@ -1,0 +1,133 @@
+{
+  "generatedBy": "Codex",
+  "generatedAt": "2026-12-27T13:42:47.730Z",
+  "evidenceType": "Real program output and public JSON; not screenshots",
+  "verification": "Blockchain is valid (llm)",
+  "accounts": [
+    {
+      "name": "Victor_bot",
+      "address": "[\"8310018761461667358429143658653036104577083593598195189049552610334679727005192880177246713437511582770388062446548407173618347296520856090885609318029651\",\"65537\"]",
+      "available": 101,
+      "locked": 50
+    },
+    {
+      "name": "Alice_artificial",
+      "address": "[\"8849764312794198907359351847173082701035507508236180990557772934475580138383577262143100813615552261701657049610801388660868406725879814201115886010402673\",\"65537\"]",
+      "available": 74,
+      "locked": 0
+    },
+    {
+      "name": "Bob_artificial",
+      "address": "[\"10446886185768475924855688039655541194017948708643592040178463019636258186525779642848001016789035821006228772374786169952012124532187252762150053247604919\",\"65537\"]",
+      "available": 145,
+      "locked": 50
+    }
+  ],
+  "transfers": [
+    {
+      "block": 2,
+      "id": "779a87c666d3158fd66bcc03edf0e9b87dad9eafc8fe63b337b1dc4e3ea750a6",
+      "note": "machine-made lunch"
+    },
+    {
+      "block": 4,
+      "id": "20fe3601e9589aa4680e836b0af5dc27f75b54f2102c7ad75c480ed152d56b2e",
+      "note": "machine-made return"
+    },
+    {
+      "block": 5,
+      "id": "da0bdab4bd9ad650ee092a7d8531ffa465ae3006e1502df902e646cb2bba7e0f",
+      "note": "machine-made thanks"
+    }
+  ],
+  "attacks": [
+    {
+      "attack": "changed-amount",
+      "file": "attacks/changed-amount.json",
+      "result": "Block 5: wrong Merkle root (llm)"
+    },
+    {
+      "attack": "double-spend",
+      "file": "attacks/double-spend.json",
+      "result": "Block 5: Input does not exist or is already spent (generated) (llm)"
+    },
+    {
+      "attack": "forged-signature",
+      "file": "attacks/forged-signature.json",
+      "result": "Block 5: Wrong transaction signature or owner (generated) (llm)"
+    },
+    {
+      "attack": "wrong-validator",
+      "file": "attacks/wrong-validator.json",
+      "result": "Block 5: wrong validator (llm)"
+    }
+  ],
+  "cryptography": {
+    "vectorEncrypted": "2790",
+    "vectorDecrypted": "65",
+    "modulusBits": 512,
+    "textRoundTrip": true,
+    "validSignature": true,
+    "changedMessage": false,
+    "wrongPublicKey": false
+  },
+  "experiment": {
+    "measuredBlocks": 100,
+    "firstMeasuredBlock": 3,
+    "lastMeasuredBlock": 102,
+    "results": [
+      {
+        "name": "Victor_bot",
+        "address": "[\"10210843032830902858489298699538109670635745790422400079326655294439364325244373735800888332614611547552852218591265885367531741753904829478369935860234969\",\"65537\"]",
+        "stake": 50,
+        "expectedPercent": 50,
+        "blocks": 52,
+        "actualPercent": 52
+      },
+      {
+        "name": "Bob_artificial",
+        "address": "[\"10723128284288663063711930988313268829402307316001306198731670912158095564740385660193533891509086316280881746574207013888096998045873818811473974543402637\",\"65537\"]",
+        "stake": 20,
+        "expectedPercent": 20,
+        "blocks": 21,
+        "actualPercent": 21
+      },
+      {
+        "name": "Alice_artificial",
+        "address": "[\"11992883389328880361834562016618332321336640090332538263640924065130445911523103386600952255076692907482017249769206745473890000891460968793440150823871843\",\"65537\"]",
+        "stake": 30,
+        "expectedPercent": 30,
+        "blocks": 27,
+        "actualPercent": 27
+      }
+    ]
+  },
+  "tests": [
+    {
+      "suite": "../blockchain-assignment1/tests.js",
+      "exitCode": 0
+    },
+    {
+      "suite": "tests_generated.js",
+      "exitCode": 0
+    }
+  ],
+  "clients": [
+    {
+      "name": "Client1_artificial",
+      "pid": 20548,
+      "exitCode": 0,
+      "verified": true,
+      "chain": "demo-chain.json"
+    },
+    {
+      "name": "Client2_artificial",
+      "pid": 25632,
+      "exitCode": 0,
+      "verified": true,
+      "chain": "demo-chain.json"
+    }
+  ],
+  "privateWalletsExported": false,
+  "screenshotsCaptured": false
+}

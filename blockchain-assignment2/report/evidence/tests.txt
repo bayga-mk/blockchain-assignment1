@@ -1,0 +1,39 @@
+Avalanche: 122 bits changed
+✔ SHA-256 published vectors (19.6008ms)
+✔ Avalanche effect (1.124ms)
+✔ Merkle roots and proof, odd and single leaves (5.5913ms)
+✔ Shared file, reward, mining, valid and tampered chain (48.082ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.301
+
+✔ RSA arithmetic and the supplied 65 -> 2790 -> 65 vector (1.6301ms)
+✔ Fresh 512-bit keys, chunked UTF-8 text, leading zero bytes, empty text and wrong key (8.7834ms)
+✔ Signature accepts original, rejects changed message, wrong key and malformed signature (1.9146ms)
+✔ Faucets, transfer change, reward and supply replay produce 70/130 and 20+50 (12.8949ms)
+✔ Transaction IDs omit signatures and bind type, input refs, outputs, note and timestamp (4.8249ms)
+✔ Reject nonexistent/spent inputs, duplicate inputs and pending double spending (7.1731ms)
+✔ Reject a foreign signature and inputs belonging to different owners (6.8945ms)
+✔ Reject invalid amounts, unequal totals, invalid address and unknown unsigned fields (7.7696ms)
+✔ Locked outputs cannot be transferred or staked; unstaking cannot remove the final stake (9.3606ms)
+✔ Stake locks funds, partial unstake keeps locked change and another validator permits full exit (10.5486ms)
+✔ Mint permissions, one faucet per account, no starting-validator faucet and exact reward (4.2955ms)
+✔ PoS uses pre-block stake and refuses creation without the selected private key (5.8922ms)
+✔ Replayed verification reports first bad block, malformed genesis, linkage and rewards (5.8666ms)
+✔ All four attacks are rejected after re-sealing signatures where appropriate (43.1893ms)
+✔ Existing Merkle library proves signed transactions without changes (2.7082ms)
+✔ Shared-file clients reload state, exclude private keys, reserve pending inputs and lock writes (181.5036ms)
+✔ Deterministic 100-block 50/30/20 experiment verifies and counts exactly 100 validators (127.2092ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 454.0961

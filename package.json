@@ -1,13 +1,16 @@
 {
-  "name": "blockchain-assignment1-reference",
-  "version": "1.0.0",
+  "name": "blockchain-assignments",
+  "version": "2.0.0",
   "private": true,
-  "description": "Educational blockchain reference",
+  "description": "Assignment 1 and Codex-generated Assignment 2 in separate folders",
   "scripts": {
-    "start": "node main.js",
-    "test": "node --test tests.js"
+    "start": "npm --prefix blockchain-assignment2 start",
+    "start:1": "npm --prefix blockchain-assignment1 start",
+    "test": "npm --prefix blockchain-assignment2 test",
+    "demo": "npm --prefix blockchain-assignment2 run demo",
+    "experiment": "npm --prefix blockchain-assignment2 run experiment",
+    "evidence": "npm --prefix blockchain-assignment2 run evidence",
+    "report": "npm --prefix blockchain-assignment2 run report"
   },
-  "engines": {
-    "node": ">=18"
-  }
+  "engines": { "node": ">=18" }
 }

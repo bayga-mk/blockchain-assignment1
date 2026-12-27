@@ -31,4 +31,3 @@ function check_proof_synthetic(record_synthetic,path_synthetic,root_synthetic){
   return hash_synthetic===root_synthetic; 
 } 
 module.exports={merkle_root_synthetic,proof_synthetic,check_proof_synthetic}; 
-

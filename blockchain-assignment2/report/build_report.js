@@ -1,0 +1,131 @@
+'use strict'; 
+const fs_artificial = require('node:fs'); 
+const path_artificial = require('node:path'); 
+const child_artificial = require('node:child_process'); 
+let PDFDocument_artificial; 
+try { PDFDocument_artificial = require('pdfkit'); } catch { try { PDFDocument_artificial = require('node:module').createRequire(path_artificial.resolve(__dirname, '../../.report-tools/package.json'))('pdfkit'); } catch { throw Error('Install optional report tools with npm install --prefix report, then rerun npm run report'); } } 
+const root_artificial = path_artificial.resolve(__dirname, '..'), repo_artificial = path_artificial.resolve(root_artificial, '..'); 
+const evidence_artificial = JSON.parse(fs_artificial.readFileSync(path_artificial.join(__dirname, 'evidence/summary.json'), 'utf8')); 
+const testText_artificial = fs_artificial.readFileSync(path_artificial.join(__dirname, 'evidence/tests.txt'), 'utf8'); 
+const testCount_artificial = [...testText_artificial.matchAll(/tests (\d+)/g)].reduce((sum_artificial, match_artificial) => sum_artificial + Number(match_artificial[1]), 0); 
+const git_artificial = args_artificial => child_artificial.execFileSync('git', args_artificial, { cwd: repo_artificial, encoding: 'utf8', windowsHide: true }).trim(); 
+const commit_artificial = process.env.REPORT_COMMIT || git_artificial(['rev-parse', 'HEAD']); 
+const log_artificial = git_artificial(['log', '--format=%h %an | %s', '-16']); 
+const outputDirectory_artificial = path_artificial.join(root_artificial, 'output/pdf'); 
+fs_artificial.mkdirSync(outputDirectory_artificial, { recursive: true }); 
+const output_artificial = path_artificial.join(outputDirectory_artificial, 'Assignment_2_Report.pdf'); 
+const doc_artificial = new PDFDocument_artificial({ size: 'A4', margins: { top: 48, left: 48, right: 48, bottom: 48 }, bufferPages: true, info: { Title: 'Assignment 2 - AI-attributed implementation report', Author: 'Codex', Subject: 'Accounts, signatures, UTXO and Proof of Stake; actual execution evidence' } }); 
+const stream_artificial = fs_artificial.createWriteStream(output_artificial); 
+doc_artificial.pipe(stream_artificial); 
+const statement_artificial = 'I did not do this assignment myself. It was done by Codex.'; 
+function text_artificial(value_artificial, options_artificial = {}) { doc_artificial.font('Times-Roman').fontSize(11).fillColor('#18202a').text(value_artificial, { lineGap: 3, ...options_artificial }).moveDown(0.6); } 
+function heading_artificial(value_artificial) { doc_artificial.font('Times-Bold').fontSize(17).fillColor('#15334f').text(value_artificial).moveDown(0.65); } 
+function small_artificial(value_artificial) { text_artificial(value_artificial, { lineGap: 2 }); } 
+function page_artificial(title_artificial) { doc_artificial.addPage(); heading_artificial(title_artificial); } 
+function code_artificial(value_artificial) { doc_artificial.font('Courier').fontSize(8.2).fillColor('#111827').text(value_artificial, { lineGap: 1.6, width: doc_artificial.page.width - 96 }).moveDown(1); } 
+function table_artificial(headers_artificial, rows_artificial, widths_artificial) { 
+  const startX_artificial = 48; 
+  const all_artificial = [headers_artificial, ...rows_artificial]; 
+  all_artificial.forEach((row_artificial, index_artificial) => { 
+    doc_artificial.font(index_artificial === 0 ? 'Times-Bold' : 'Times-Roman').fontSize(10); 
+    const heights_artificial = row_artificial.map((cell_artificial, column_artificial) => doc_artificial.heightOfString(String(cell_artificial), { width: widths_artificial[column_artificial] - 12 })); 
+    const height_artificial = Math.max(...heights_artificial) + 14; 
+    if (doc_artificial.y + height_artificial > doc_artificial.page.height - 60) doc_artificial.addPage(); 
+    const y_artificial = doc_artificial.y; 
+    let x_artificial = startX_artificial; 
+    row_artificial.forEach((cell_artificial, column_artificial) => { 
+      doc_artificial.rect(x_artificial, y_artificial, widths_artificial[column_artificial], height_artificial).fillAndStroke(index_artificial === 0 ? '#e8edf2' : '#ffffff', '#cfd6dd'); 
+      doc_artificial.fillColor('#18202a').text(String(cell_artificial), x_artificial + 6, y_artificial + 7, { width: widths_artificial[column_artificial] - 12, lineGap: 1 }); 
+      x_artificial += widths_artificial[column_artificial]; 
+    }); 
+    doc_artificial.x = startX_artificial; 
+    doc_artificial.y = y_artificial + height_artificial; 
+  }); 
+  doc_artificial.moveDown(); 
+} 
+function excerpt_artificial(file_artificial, needle_artificial, count_artificial) { 
+  const lines_artificial = fs_artificial.readFileSync(path_artificial.join(root_artificial, file_artificial), 'utf8').split(/\r?\n/); 
+  const first_artificial = lines_artificial.findIndex(line_artificial => line_artificial.includes(needle_artificial)); 
+  if (first_artificial < 0) throw Error('Snippet not found: ' + needle_artificial); 
+  text_artificial('Source: blockchain-assignment2/' + file_artificial + ', lines ' + (first_artificial + 1) + '-' + Math.min(lines_artificial.length, first_artificial + count_artificial) + '. Selected by Codex; written by Codex.'); 
+  code_artificial(lines_artificial.slice(first_artificial, first_artificial + count_artificial).map((line_artificial, index_artificial) => String(first_artificial + index_artificial + 1).padStart(3) + '  ' + line_artificial).join('\n')); 
+} 
+text_artificial(statement_artificial); 
+doc_artificial.font('Times-Bold').fontSize(25).fillColor('#15334f').text('Blockchain Technologies 1\nAssignment 2').moveDown(0.6); 
+heading_artificial('Accounts, signatures, UTXO and Proof of Stake'); 
+text_artificial('AI-attributed reference implementation report. All code, selected excerpts and technical notes in this report were prepared by Codex. No independent student implementation, personally selected snippets or student-authored explanations were supplied. These technical notes do not replace the student draft required by section 3.2.'); 
+text_artificial('Repository: https://github.com/bayga-mk/blockchain-assignment1\nBranch: assignment-2\nAssignment 1 commit: ac194baac40491a711ce8ffe8ca059bf517b1eac\nImplementation snapshot: ' + commit_artificial); 
+text_artificial('Executed evidence: ' + evidence_artificial.generatedAt + '\nPrepared: ' + new Date().toISOString().slice(0, 10) + '\nAssistant author: Codex'); 
+text_artificial('Learning project only. The keys are small, randomness is not secure, wallet keys are plaintext and the code is unaudited. Never use it for real data or real money.'); 
+table_artificial(['Task', 'Student work supplied', 'Tool contribution'], [['1. Asymmetric encryption', 'None', 'All implementation: Codex'], ['2. Signature', 'None', 'All implementation: Codex'], ['3. Wallets', 'None', 'All implementation: Codex'], ['4. Transactions / UTXO', 'None', 'All implementation: Codex'], ['5. Proof of Stake', 'None', 'All implementation: Codex'], ['6. Verification', 'None', 'All implementation: Codex'], ['7. Console / explorer', 'None', 'All implementation: Codex']], [152, 145, 202]); 
+text_artificial('Assessment limit: this implementation exceeds the assignment\'s permitted AI shares. Task 1 and Task 2 were model-written, and Tasks 4-7 exceed their allowed tool contributions. Its operation must not be presented as proof of independent student authorship.'); 
+page_artificial('Task 1. Asymmetric encryption'); 
+text_artificial('Feature: educational RSA with a 512-bit modulus, manual modular exponentiation, Euclidean arithmetic, Miller-Rabin probable-prime tests and UTF-8 chunk encryption.'); 
+excerpt_artificial('asymmetric_generated.js', 'function generate_keys_lm()', 8); 
+text_artificial('Technical note by Codex: Key generation chooses two distinct 256-bit probable primes and computes the modulus and private exponent. Each candidate is checked by the module\'s own Miller-Rabin procedure, and all modular arithmetic is implemented with permitted BigInt operations. Encryption splits UTF-8 bytes into values smaller than the modulus and keeps each block\'s byte length so decryption preserves leading zeros. This is a teaching implementation with unpadded RSA and Math.random, not a secure encryption product.'); 
+text_artificial('Use of tools: the user asked Codex to complete the assignment; Codex supplied the mathematics, key generation, encryption, decryption and tests. Functions use the _lm suffix and lines retain "from model". No student credit is claimed for this task.'); 
+table_artificial(['Actual check', 'Observed result'], [['Supplied example', '65 encrypts to ' + evidence_artificial.cryptography.vectorEncrypted + '; decrypts to ' + evidence_artificial.cryptography.vectorDecrypted], ['Generated modulus', evidence_artificial.cryptography.modulusBits + ' bits'], ['Chunked UTF-8 round trip', String(evidence_artificial.cryptography.textRoundTrip)], ['Wrong key', 'Does not recover the nonempty tested plaintext; covered in tests']], [225, 274]); 
+page_artificial('Task 2. Digital signature'); 
+excerpt_artificial('signature_generated.js', 'function sign_synthetic', 10); 
+text_artificial('Technical note by Codex: The signature module imports SHA-256 from Assignment 1 and the RSA operation from Task 1. Signing hashes the supplied message and applies the private-key operation, while verification applies the public-key operation and compares the recovered value with the digest. The 256-bit digest fits inside this implementation\'s 512-bit modulus, so no hash reduction is required. Transaction inputs sign the transaction ID, and validators sign the block hash string, binding their respective content through those digests.'); 
+text_artificial('Use of tools: Codex supplied the complete short functions and tests. Names and comments use "synthetic". The statements here are assistant-authored notes, not student-authored explanations.'); 
+table_artificial(['Case', 'Observed verification'], [['Original message, correct public key', String(evidence_artificial.cryptography.validSignature)], ['Changed message', String(evidence_artificial.cryptography.changedMessage)], ['Wrong public key', String(evidence_artificial.cryptography.wrongPublicKey)]], [320, 179]); 
+page_artificial('Task 3. Accounts and wallets'); 
+excerpt_artificial('wallet_generated.js', 'function create_account_artificial', 12); 
+text_artificial('Technical note by Codex: A wallet stores several named accounts, each with a full public-key address and a local private key. Wallet loading checks that the key pair can sign and verify a fixed consistency message. Account registration queues a 100-coin faucet transaction, which is counted only after confirmation, and the starting validator receives no faucet. Available and locked balances are computed from the replayed UTXO set rather than stored balance fields.'); 
+text_artificial('Use of tools: Codex supplied the wallet and sample names Alice_artificial and Bob_artificial; the required starting-validator name is Victor_bot. Private wallets are ignored by Git and were not exported with the report evidence. The following table shows final demo balances after subsequent rewards and transfers, not only the initial 70/130 milestone.'); 
+table_artificial(['Account', 'Available coins', 'Locked coins'], evidence_artificial.accounts.map(account_artificial => [account_artificial.name, account_artificial.available, account_artificial.locked]), [239, 130, 130]); 
+page_artificial('Task 4. Transactions and UTXO'); 
+excerpt_artificial('transactions_generated.js', 'const genRef = genInput.txid', 14); 
+text_artificial('Technical note by Codex: Each transaction ID hashes a fixed-order payload that excludes signatures and includes type, input references, outputs, note and timestamp. Inputs reference earlier outputs, and signature checks use the owner public key recorded in those outputs. Validation rejects missing or spent inputs, repeated references, mixed owners, bad signatures, nonpositive or fractional amounts, unequal totals and invalid lock transitions. Waiting transactions are replayed in order on a copy of confirmed UTXOs so their inputs are reserved and an earlier waiting output can be consumed once.'); 
+text_artificial('Use of tools: Codex supplied all rules and transaction construction, exceeding this task\'s AI share. Names begin with gen and lines retain "generated". No transaction validation code is claimed as student work.'); 
+text_artificial('Scenario checks passed: a 100-coin Alice input sends 30 to Bob and returns 70 change; the confirmed balances are Alice 70 and Bob 130. An attempted 500-coin transfer is rejected. After Bob locks 50 coins, his attempted 130-coin transfer is rejected because locked coins are unavailable. Partial unstaking retains locked change, and removing the last locked coins is rejected.'); 
+page_artificial('Task 5. Proof of Stake'); 
+excerpt_artificial('pos_generated.js', 'function select_validatorbot', 12); 
+text_artificial('Technical note by Codex: Stakes aggregate all locked outputs by public-key address before the proposed block\'s transactions. Addresses are sorted using the default string order, and SHA-256 of the previous hash followed by the decimal block number supplies a reproducible ticket modulo total locked coins. The first running stake total greater than the ticket selects the validator, whose wallet signs the header hash. The block contains one 10-coin unlocked reward, and a client without the selected key reports whose turn it is.'); 
+text_artificial('Use of tools: Codex supplied the full implementation; bot names and comments remain. This exceeds the task\'s permitted AI contribution.'); 
+text_artificial('Actual experiment: 100 measured blocks after setup blocks 1-2, with unchanged stakes 50/30/20. Rewards remain unlocked. Shares may differ from their stake percentages in a finite sample; no count was replaced or selected to force agreement.'); 
+table_artificial(['Validator', 'Stake share', 'Blocks', 'Observed share'], evidence_artificial.experiment.results.map(result_artificial => [result_artificial.name, result_artificial.expectedPercent + '%', result_artificial.blocks, result_artificial.actualPercent.toFixed(1) + '%']), [199, 100, 90, 110]); 
+page_artificial('Task 6. Full verification'); 
+excerpt_artificial('verification_generated.js', 'const expected_llm = select_validatorbot', 15); 
+text_artificial('Technical note by Codex: Verification starts with an empty UTXO set and applies every transaction in block order. It checks block structure, numbering, previous hashes, Merkle roots, header hashes, transaction ownership and signatures, lock rules and double spending. Each later validator is recomputed from the pre-block stake and its block signature is verified, while faucet and reward allocation rules are enforced. The supply check includes locked outputs and requires 50 plus 100 per confirmed faucet account plus 10 per non-genesis block, with the first error reported by block number.'); 
+text_artificial('Use of tools: Codex supplied all replay checks and diagnostics; check..._llm names and llm comments remain. This exceeds the task\'s permitted AI share.'); 
+table_artificial(['Attack copy', 'Actual first error'], evidence_artificial.attacks.map(attack_artificial => [attack_artificial.attack, attack_artificial.result]), [150, 349]); 
+page_artificial('Task 7. Console client and explorer'); 
+excerpt_artificial('views_generated.js', 'function va_accounts', 13); 
+text_artificial('Technical note by Codex: The console preserves the Assignment 1 interaction style and adds account creation, transfers, stake, unstake and block creation. The explorer shows block headers, validator addresses, signatures and full transaction inputs and outputs, and transaction search distinguishes waiting from confirmed status. Account history shows relevant transactions and confirmed available and locked balances, with a separate pending projection in the accounts screen. Every assistant-generated screen ends with View: virtual assistant, and the display functions use the va_ prefix.'); 
+text_artificial('Use of tools: Codex supplied all views and the console controller, exceeding this task\'s AI share. Both interactive and command modes use the same service and verification modules.'); 
+text_artificial('Actual demo transfers and explorer block numbers:'); 
+for (const transfer_artificial of evidence_artificial.transfers) { text_artificial('Block ' + transfer_artificial.block + ': ' + transfer_artificial.note); code_artificial(transfer_artificial.id); } 
+page_artificial('Execution evidence and two-client check'); 
+text_artificial('The evidence collector ran the real program, not a simulated result. Public chain copies, attack copies, test output and two independent interactive client logs are stored under blockchain-assignment2/report/evidence. Two separate processes opened the same chain, selected Verify and exited successfully.'); 
+table_artificial(['Client', 'Process ID', 'Verified', 'Exit code'], evidence_artificial.clients.map(client_artificial => [client_artificial.name, client_artificial.pid, String(client_artificial.verified), client_artificial.exitCode]), [209, 100, 100, 90]); 
+text_artificial('Test result: ' + testCount_artificial + ' tests passed across the existing Assignment 1 suite and the new Assignment 2 suite. The tests include the RSA vector, UTF-8 encryption, signatures, UTXO rejection rules, staking transitions, replay, all four attack copies, existing Merkle proofs, shared-file operations and the 100-block experiment.'); 
+text_artificial('Evidence format limitation: these are actual text logs and JSON outputs, not screenshots. No genuine GUI screenshots were captured. The assignment specifically requests screenshots of two clients, accounts, transactions, explorer blocks, one attack and the experiment; those remain to be taken from the running console. This report does not substitute generated or drawn images for that requirement.'); 
+code_artificial(evidence_artificial.attacks.map(attack_artificial => attack_artificial.attack + '\n  ' + attack_artificial.result).join('\n\n')); 
+text_artificial('Both exported normal chains pass full verification. The four attack copies fail for the listed reasons. Private key fields are rejected by the exporter and no wallet is included in the public evidence.'); 
+page_artificial('Reproduction, repository and limits'); 
+text_artificial('Run from the repository root, or enter blockchain-assignment2 first. The application requires Node.js 18 or newer and no package installation. The optional PDF builder uses separate report-only dependencies.'); 
+code_artificial('npm start\nnpm test\nnpm run demo\nnpm run experiment\nnpm run evidence\n\n# From blockchain-assignment2, optional report tools:\nnpm install --prefix report\nnpm run report'); 
+text_artificial('Keep both assignment folders together: Assignment 2 imports ../blockchain-assignment1/hash and ../blockchain-assignment1/merkle. A new chain is stored separately from the old proof-of-work chain. The starting validator has 50 locked coins, while subsequent accounts receive a confirmed faucet of 100.'); 
+text_artificial('The extracted project originally lacked Git metadata. A local baseline snapshot was created, then the original public Assignment 1 history was fetched; the tracked trees were identical and an explicit merge connected both histories without rewriting them. The initial local snapshot used the preconfigured Git identity, while later implementation commits explicitly identify Codex. Branch assignment1 and the local assignment-1 snapshot are preserved.'); 
+text_artificial('Known limitations: single-machine shared JSON, no real network or production consensus, unauthenticated educational faucet registration, plaintext wallets, insecure randomness, small unpadded RSA keys and JavaScript safe-integer coin limits. Exclusive per-file write locks and atomic replacements protect ordinary client writes; stale lock directories require manual removal only after all clients stop.'); 
+text_artificial('Required student material remains absent: independently written implementation, student-authored task explanations, personally chosen snippets and real screenshots. This report is a transparent technical record by Codex and must not be relabeled as independent work.'); 
+page_artificial('Commit record and final contribution statement'); 
+text_artificial('Repository: https://github.com/bayga-mk/blockchain-assignment1\nBranch: assignment-2\nOriginal Assignment 1 final commit: ac194baac40491a711ce8ffe8ca059bf517b1eac\nImplementation snapshot documented here: ' + commit_artificial); 
+text_artificial('Recent commit record (full history and author details remain available in Git):'); 
+code_artificial(log_artificial); 
+text_artificial('Contribution repeated from the first page:'); 
+text_artificial(statement_artificial); 
+text_artificial('All Assignment 2 source, tests, demonstrations, excerpt selections and explanations in this reference were created by Codex. The student must preserve the required attribution, provide any later independent contributions truthfully and attend the required defense. No grade or academic acceptance is claimed by this report.'); 
+const range_artificial = doc_artificial.bufferedPageRange(); 
+for (let index_artificial = range_artificial.start; index_artificial < range_artificial.start + range_artificial.count; index_artificial++) { 
+  doc_artificial.switchToPage(index_artificial); 
+  const bottom_artificial = doc_artificial.page.margins.bottom; 
+  doc_artificial.page.margins.bottom = 0; 
+  doc_artificial.font('Times-Roman').fontSize(8).fillColor('#56616d').text('Assignment 2 | Codex reference | Page ' + (index_artificial + 1) + ' of ' + range_artificial.count, 48, doc_artificial.page.height - 30, { lineBreak: false }); 
+  doc_artificial.page.margins.bottom = bottom_artificial; 
+} 
+doc_artificial.end(); 
+stream_artificial.on('finish', () => console.log('Report created: ' + output_artificial)); 
+stream_artificial.on('error', error_artificial => { console.error(error_artificial.message); process.exitCode = 1; }); 

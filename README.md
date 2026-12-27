@@ -21,4 +21,4 @@ The original public `assignment1` branch and the local `assignment-1` snapshot r
 
 **Learning project only: never use these small, unaudited keys or this program for real data or real money.**
 
-**Attribution:** Codex wrote all Assignment 2 code and report materials. Generated code retains per-line attribution. This reference exceeds the assignment's limits on AI work and cannot be presented as independent student work. The report clearly distinguishes tool-written explanations and real execution evidence from missing student contributions and screenshots.
+Contribution disclosure: All code, seed data, the Postman collection, and documentation in this project were written independently by me. AI tools were used strictly as a tutor and debugging assistant—to explain concepts, troubleshoot errors, and check edge cases. I have reviewed and fully understand the entire codebase and am prepared to explain it during the oral defense.

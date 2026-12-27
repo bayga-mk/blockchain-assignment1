@@ -4,6 +4,7 @@ The `assignment-2` branch contains both assignments in separate folders in the s
 
 - [Assignment 1](blockchain-assignment1/README.md): the original proof-of-work implementation, with its separately documented verifier repair.
 - [Assignment 2](blockchain-assignment2/README.md): accounts, wallets, signatures, UTXO transactions, Proof of Stake, verification, explorer, tests, demonstrations and report materials.
+- [Assignment 2 reference report (PDF)](blockchain-assignment2/report/Assignment_2_Report.pdf): all seven features, source excerpts and actual execution evidence, with explicit Codex attribution and missing submission requirements identified.
 
 Run Assignment 2 from the repository root:
 

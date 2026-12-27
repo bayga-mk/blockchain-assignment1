@@ -77,7 +77,7 @@ npm run evidence
 
 ## PDF report
 
-The PDF is generated locally at `output/pdf/Assignment_2_Report.pdf`. It documents all seven features, attributed source excerpts, actual test and experiment results, attack diagnostics, two-client process logs, repository history and matching contribution statements. All report explanations and excerpt choices are explicitly attributed to Codex. It is a reference technical report, not a student-authored draft or proof of compliance with the independent-work requirements.
+The [reference report PDF](report/Assignment_2_Report.pdf) is included in this folder. Regeneration writes `output/pdf/Assignment_2_Report.pdf`. It documents all seven features, attributed source excerpts, actual test and experiment results, attack diagnostics, two-client process logs, repository history and matching contribution statements. All report explanations and excerpt choices are explicitly attributed to Codex. It is a reference technical report, not a student-authored draft or proof of compliance with the independent-work requirements. It names the implementation commit; the later report-only commit adds this artifact and links without changing application code.
 
 Optional regeneration requires Node.js 22.13 or newer and separate report-only packages:
 

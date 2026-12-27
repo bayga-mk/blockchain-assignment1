@@ -1,0 +1,13 @@
+{
+  "name": "blockchain-assignment1-reference",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Educational blockchain reference",
+  "scripts": {
+    "start": "node main.js",
+    "test": "node --test tests.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

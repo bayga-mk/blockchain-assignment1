@@ -14,4 +14,8 @@ The user supplied the existing repository URL: `https://github.com/bayga-mk/bloc
 
 Actual validation: the Assignment 1 tests, the Assignment 2 tests, the complete demo, four modified chain copies, a 100-block 50/30/20 experiment and command-mode console checks. Results are program output, not invented screenshots. Private wallets and generated local chain data are ignored by Git.
 
-The student must supply personal report explanations and snippet selections, and genuine screenshots, before a submission PDF can be prepared. Codex did not invent these missing student contributions.
+The student must supply personal report explanations and snippet selections, and genuine screenshots, for a compliant independent submission. Codex did not invent these missing student contributions.
+
+The user subsequently requested: "create new blockchain-assignment2 part and include it all to there and finish the full assignment". Codex reorganized the same repository into sibling `blockchain-assignment1` and `blockchain-assignment2` directories, retaining the original public branches and hash/Merkle implementations. The Git metadata was relocated to the common workspace root without rewriting its history. The Assignment 2 imports now refer to the original libraries through sibling paths.
+
+Codex ran two actual console processes on one shared chain, found and repaired startup lock contention for read-only existing chains, and saved public execution evidence without private wallets. Codex created an explicitly AI-authored reference PDF with source excerpts, technical notes and real measured results. The excerpts were chosen by Codex, not the student. The PDF discloses that real screenshots and student-authored explanations are still missing and cannot be represented as supplied.

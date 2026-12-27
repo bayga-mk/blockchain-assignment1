@@ -9,7 +9,7 @@ const { sign_synthetic, verify_synthetic } = require('./signature_generated'); /
 const { genContext, genApply, genSpecial, genBuild, genId, genPending, genBalance, genClone } = require('./transactions_generated'); // [AI] Codex
 const { genesisbot, create_blockbot, seal_blockbot, select_validatorbot, stakesbot, transaction_recordsbot } = require('./pos_generated'); // [AI] Codex
 const { check_replay_llm, check_chain_llm } = require('./verification_generated'); // [AI] Codex
-const { proof_synthetic, check_proof_synthetic } = require('./merkle'); // [AI] Codex
+const { proof_synthetic, check_proof_synthetic } = require('../blockchain-assignment1/merkle'); // [AI] Codex
 const { read_json_artificial, write_json_artificial, locked_artificial } = require('./storage_generated'); // [AI] Codex
 const { load_wallet_artificial } = require('./wallet_generated'); // [AI] Codex
 const { init_chain_artificial, register_account_artificial, send_artificial, create_block_artificial } = require('./client_generated'); // [AI] Codex
@@ -214,7 +214,7 @@ test_artificial('Shared-file clients reload state, exclude private keys, reserve
   send_artificial(chain_artificial, walletFile_artificial, 'transfer', 'Alice_artificial', 'Bob_artificial', 30); // [AI] Codex
   assert_artificial.equal(read_json_artificial(chain_artificial).waiting.length, 1); // [AI] Codex
   assert_artificial.throws(() => send_artificial(chain_artificial, walletFile_artificial, 'transfer', 'Alice_artificial', 'Bob_artificial', 80), /Insufficient/); // [AI] Codex
-  locked_artificial(chain_artificial, () => assert_artificial.throws(() => create_block_artificial(chain_artificial, walletFile_artificial), /File is in use/)); // [AI] Codex
+  locked_artificial(chain_artificial, () => { assert_artificial.throws(() => create_block_artificial(chain_artificial, walletFile_artificial), /File is in use/); assert_artificial.doesNotThrow(() => init_chain_artificial(chain_artificial, walletFile_artificial)); }); // [AI] Codex: read-only existing-chain startup must remain available during writer contention.
   create_block_artificial(chain_artificial, walletFile_artificial); // [AI] Codex
   const final_artificial = read_json_artificial(chain_artificial), alice_artificial = load_wallet_artificial(walletFile_artificial).accounts.find(account_artificial => account_artificial.name === 'Alice_artificial'); // [AI] Codex
   assert_artificial.equal(genBalance(check_replay_llm(final_artificial), alice_artificial.address).available, 70); // [AI] Codex

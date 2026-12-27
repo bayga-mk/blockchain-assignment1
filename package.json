@@ -1,16 +1,16 @@
 {
-  "name": "blockchain-assignment2-reference",
+  "name": "blockchain-assignments",
   "version": "2.0.0",
   "private": true,
-  "description": "AI-generated educational PoS blockchain reference by Codex",
+  "description": "Assignment 1 and Codex-generated Assignment 2 in separate folders",
   "scripts": {
-    "start": "node console_generated.js",
-    "start:pow": "node main.js",
-    "test": "node tests.js && node tests_generated.js",
-    "demo": "node demo_generated.js",
-    "experiment": "node experiment_generated.js"
+    "start": "npm --prefix blockchain-assignment2 start",
+    "start:1": "npm --prefix blockchain-assignment1 start",
+    "test": "npm --prefix blockchain-assignment2 test",
+    "demo": "npm --prefix blockchain-assignment2 run demo",
+    "experiment": "npm --prefix blockchain-assignment2 run experiment",
+    "evidence": "npm --prefix blockchain-assignment2 run evidence",
+    "report": "npm --prefix blockchain-assignment2 run report"
   },
-  "engines": {
-    "node": ">=18"
-  }
+  "engines": { "node": ">=18" }
 }

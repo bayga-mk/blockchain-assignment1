@@ -2,7 +2,7 @@
 'use strict'; // llm
 const { public_key_lm } = require('./asymmetric_generated'); // llm
 const { verify_synthetic } = require('./signature_generated'); // llm
-const { merkle_root_synthetic } = require('./merkle'); // llm
+const { merkle_root_synthetic } = require('../blockchain-assignment1/merkle'); // llm
 const { transaction_recordsbot, block_hashbot, select_validatorbot } = require('./pos_generated'); // llm
 const { genContext, genApply, genSum, genPending } = require('./transactions_generated'); // llm
 function check_fail_llm(number_llm, reason_llm) { throw Error('Block ' + number_llm + ': ' + reason_llm + ' (llm)'); } // llm

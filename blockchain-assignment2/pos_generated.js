@@ -1,7 +1,7 @@
 // [AI] Codex generated every line; exceeds Task 5's AI limit and is reference work only. // bot
 'use strict'; // bot
-const { sha256_borrowed } = require('./hash'); // bot
-const { merkle_root_synthetic } = require('./merkle'); // bot
+const { sha256_borrowed } = require('../blockchain-assignment1/hash'); // bot
+const { merkle_root_synthetic } = require('../blockchain-assignment1/merkle'); // bot
 const { genSum, genSpecial, genPending } = require('./transactions_generated'); // bot
 const { sign_synthetic } = require('./signature_generated'); // bot
 function transaction_recordsbot(transactions_bot) { return transactions_bot.map(transaction_bot => JSON.stringify(transaction_bot)); } // bot

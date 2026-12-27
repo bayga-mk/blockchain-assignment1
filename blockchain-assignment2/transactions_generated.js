@@ -1,6 +1,6 @@
 // [AI] Codex generated every line; exceeds Task 4's AI limit and is reference work only. // generated
 'use strict'; // generated
-const { sha256_borrowed } = require('./hash'); // generated
+const { sha256_borrowed } = require('../blockchain-assignment1/hash'); // generated
 const { public_key_lm } = require('./asymmetric_generated'); // generated
 const { sign_synthetic, verify_synthetic } = require('./signature_generated'); // generated
 function genFail(genReason) { throw Error(genReason + ' (generated)'); } // generated

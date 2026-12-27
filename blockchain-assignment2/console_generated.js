@@ -5,7 +5,7 @@ const readline_artificial = require('node:readline/promises'); // [AI] Codex
 const { read_json_artificial } = require('./storage_generated'); // [AI] Codex
 const { init_chain_artificial, register_account_artificial, send_artificial, create_block_artificial, resolve_address_artificial } = require('./client_generated'); // [AI] Codex
 const { check_chain_llm } = require('./verification_generated'); // [AI] Codex
-const { avalanche_borrowed } = require('./hash'); // [AI] Codex
+const { avalanche_borrowed } = require('../blockchain-assignment1/hash'); // [AI] Codex
 const views_artificial = require('./views_generated'); // [AI] Codex
 function options_artificial(args_artificial) { // [AI] Codex
   let chain_artificial = 'data/pos-chain.json', wallet_artificial = '.wallets/validator.wallet.json'; // [AI] Codex

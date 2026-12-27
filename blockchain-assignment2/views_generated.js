@@ -3,7 +3,7 @@
 const { genBalance, genPending } = require('./transactions_generated'); // assistant
 const { check_replay_llm } = require('./verification_generated'); // assistant
 const { select_validatorbot, transaction_recordsbot } = require('./pos_generated'); // assistant
-const { proof_synthetic, check_proof_synthetic } = require('./merkle'); // assistant
+const { proof_synthetic, check_proof_synthetic } = require('../blockchain-assignment1/merkle'); // assistant
 function va_label(state_va, address_va) { return (state_va.names[address_va] || 'Unknown_artificial') + ' (' + address_va.slice(2, 14) + '...)'; } // assistant
 function va_screen(action_va) { // assistant
   try { action_va(); } catch (error_va) { console.log('Rejected: ' + error_va.message); } // assistant

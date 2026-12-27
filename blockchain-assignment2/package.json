@@ -1,0 +1,18 @@
+{
+  "name": "blockchain-assignment2-reference",
+  "version": "2.0.0",
+  "private": true,
+  "description": "AI-generated educational PoS blockchain reference by Codex",
+  "scripts": {
+    "start": "node console_generated.js",
+    "start:pow": "npm --prefix ../blockchain-assignment1 start --",
+    "test": "node ../blockchain-assignment1/tests.js && node tests_generated.js",
+    "demo": "node demo_generated.js",
+    "experiment": "node experiment_generated.js",
+    "evidence": "node evidence_generated.js",
+    "report": "node report/build_report_generated.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

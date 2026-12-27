@@ -1,0 +1,41 @@
+
+Assignment 2: Accounts, UTXO and Proof of Stake
+Chain: ./data\evidence-1798378965823\demo\pos-chain.json
+Wallet: ./data\evidence-1798378965823\demo\demo.wallet.json
+1. Create account
+2. Accounts and balances
+3. Send coins
+4. Stake
+5. Unstake
+6. Create block
+7. Verify
+8. Explore blocks
+9. Find transaction by ID
+10. Account history
+11. Waiting transactions
+12. Merkle proof
+13. Avalanche effect
+0. Exit
+View: virtual assistant
+Choice: Blockchain is valid (llm)
+View: virtual assistant
+
+Assignment 2: Accounts, UTXO and Proof of Stake
+Chain: ./data\evidence-1798378965823\demo\pos-chain.json
+Wallet: ./data\evidence-1798378965823\demo\demo.wallet.json
+1. Create account
+2. Accounts and balances
+3. Send coins
+4. Stake
+5. Unstake
+6. Create block
+7. Verify
+8. Explore blocks
+9. Find transaction by ID
+10. Account history
+11. Waiting transactions
+12. Merkle proof
+13. Avalanche effect
+0. Exit
+View: virtual assistant
+Choice: 

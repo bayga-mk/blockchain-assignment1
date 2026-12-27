@@ -12,6 +12,7 @@ function separate_files_artificial(chain_artificial, wallet_artificial) { // [AI
 } // [AI] Codex
 function init_chain_artificial(chain_artificial, wallet_artificial) { // [AI] Codex
   separate_files_artificial(chain_artificial, wallet_artificial); // [AI] Codex
+  if (fs_artificial.existsSync(chain_artificial)) { const existing_artificial = read_json_artificial(chain_artificial); check_replay_llm(existing_artificial); return existing_artificial; } // [AI] Codex: existing-chain startup is read-only and does not need the writer lock.
   return locked_artificial(chain_artificial, () => { // [AI] Codex
     if (fs_artificial.existsSync(chain_artificial)) { // [AI] Codex
       const existing_artificial = read_json_artificial(chain_artificial); // [AI] Codex

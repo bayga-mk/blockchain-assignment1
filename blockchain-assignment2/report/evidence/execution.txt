@@ -1,0 +1,32 @@
+After Alice sends 30: Alice=70, Bob=130, Victor=20 available + 50 locked.
+View: virtual assistant
+Expected rejection (500): Insufficient available coins (generated)
+View: virtual assistant
+Expected rejection (130): Insufficient available coins (generated)
+View: virtual assistant
+Confirmed balances; pending projection includes waiting transactions.
+Victor_bot (831001876146...) | Available: 101 | Locked: 50 | Pending projection: 101 available, 50 locked
+Public-key address: ["8310018761461667358429143658653036104577083593598195189049552610334679727005192880177246713437511582770388062446548407173618347296520856090885609318029651","65537"]
+Alice_artificial (884976431279...) | Available: 74 | Locked: 0 | Pending projection: 74 available, 0 locked
+Public-key address: ["8849764312794198907359351847173082701035507508236180990557772934475580138383577262143100813615552261701657049610801388660868406725879814201115886010402673","65537"]
+Bob_artificial (104468861857...) | Available: 145 | Locked: 50 | Pending projection: 145 available, 50 locked
+Public-key address: ["10446886185768475924855688039655541194017948708643592040178463019636258186525779642848001016789035821006228772374786169952012124532187252762150053247604919","65537"]
+Next validator: Bob_artificial (104468861857...) | ticket: 2/100
+View: virtual assistant
+Blockchain is valid (llm)
+changed-amount: Block 5: wrong Merkle root (llm)
+double-spend: Block 5: Input does not exist or is already spent (generated) (llm)
+forged-signature: Block 5: Wrong transaction signature or owner (generated) (llm)
+wrong-validator: Block 5: wrong validator (llm)
+View: virtual assistant
+Demo files: ./data\evidence-1798378965823\demo
+Two clients can use:
+node console_generated.js --chain "./data\evidence-1798378965823\demo\pos-chain.json" --wallet "./data\evidence-1798378965823\demo\demo.wallet.json"
+View: virtual assistant
+Measured blocks: 100 (setup blocks 1-2 excluded)
+Victor_bot: stake 50%; blocks 52; actual 52.0%
+Bob_artificial: stake 20%; blocks 21; actual 21.0%
+Alice_artificial: stake 30%; blocks 27; actual 27.0%
+Blockchain is valid (llm)
+Results: ./data\evidence-1798378965823\experiment
+View: virtual assistant

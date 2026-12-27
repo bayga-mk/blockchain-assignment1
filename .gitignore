@@ -1,10 +1,14 @@
-chain.json
+# [AI] Codex: local runtime data, secrets and report intermediates.
 node_modules/
-data/
-.wallets/
+**/node_modules/
+**/data/
+**/.wallets/
+**/.test-output/
+**/chain.json
 *.wallet.json
 *.wallet.json.*
 *.lock/
 *.tmp
-.test-output/
-
+**/output/
+**/tmp/
+.report-tools/

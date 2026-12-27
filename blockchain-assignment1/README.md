@@ -49,3 +49,4 @@ No signatures, wallets, balances, network consensus, or simultaneous-write prote
 ## Review before submission
 
 The reference is not compliant with the required student contribution percentages. Do not remove attribution or claim it as personal work. The report/draft.md is a checklist/template, not a submission-ready PDF; the student must supply their own explanations, chosen snippets and real screenshots, and provide the public URL and full final commit hash.
+

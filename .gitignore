@@ -1,3 +1,10 @@
 chain.json
 node_modules/
+data/
+.wallets/
+*.wallet.json
+*.wallet.json.*
+*.lock/
+*.tmp
+.test-output/
 

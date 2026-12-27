@@ -39,7 +39,7 @@ function run_command_artificial(options_artificial, command_artificial, args_art
   } else { // [AI] Codex
     const state_artificial = read_json_artificial(chain_artificial); // [AI] Codex
     if (command_artificial === 'accounts') views_artificial.va_accounts(state_artificial); // [AI] Codex
-    else if (command_artificial === 'verify') views_artificial.va_message(check_chain_llm(state_artificial)); // [AI] Codex
+    else if (command_artificial === 'verify') { const result_artificial = check_chain_llm(state_artificial); views_artificial.va_message(result_artificial); if (options_artificial.command.length && result_artificial !== 'Blockchain is valid (llm)') process.exitCode = 1; } // [AI] Codex
     else if (command_artificial === 'blocks') views_artificial.va_blocks(state_artificial, args_artificial[0] === undefined ? undefined : Number(args_artificial[0])); // [AI] Codex
     else if (command_artificial === 'transaction') views_artificial.va_search(state_artificial, args_artificial[0]); // [AI] Codex
     else if (command_artificial === 'history') views_artificial.va_history(state_artificial, resolve_address_artificial(state_artificial, args_artificial[0])); // [AI] Codex

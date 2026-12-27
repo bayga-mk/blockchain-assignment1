@@ -1,6 +1,7 @@
+// [AI] Codex: Assignment 1 verification import repair; existing implementation retained.
 'use strict'; 
 const {merkle_root_synthetic}=require('./merkle'); 
-const {hash_suggested}=require('./blockchain'); cd
+const {hash_suggested}=require('./blockchain'); // [AI] Codex: removed accidental executable cd token.
 function checkChainneural(state_neural){ 
   if(!Array.isArray(state_neural?.blocks)||!state_neural.blocks.length)return 'Block 0: missing genesis (neural)'; 
   for(let i_neural=0;i_neural<state_neural.blocks.length;i_neural++){ 

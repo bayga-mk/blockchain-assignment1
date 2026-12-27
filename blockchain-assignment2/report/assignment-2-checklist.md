@@ -8,7 +8,7 @@ A separate Codex-authored reference report is available locally at `../output/pd
 
 All Assignment 2 implementation in this session was written by Codex. Do not describe it as student implementation. If no subsequent independent student work was done, the assignment specifies this opening sentence:
 
-> I did not do this assignment myself. It was done by Codex.
+> I did not fully do this assignment myself. It was helped by Codex.
 
 The final page must repeat the same truthful statement. If the student later contributes code independently, describe those contributions accurately, with the relevant commits, while preserving attribution for this reference.
 

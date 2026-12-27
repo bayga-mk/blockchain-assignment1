@@ -1,4 +1,3 @@
-
 Assignment 2: Accounts, UTXO and Proof of Stake
 Chain: ./data\evidence-1798378965823\demo\pos-chain.json
 Wallet: ./data\evidence-1798378965823\observer.wallet.json

@@ -15,4 +15,3 @@ function genMine(genState,genMiner){
   return genBlock; 
 } 
 module.exports={genMine}; 
-

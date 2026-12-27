@@ -2,7 +2,7 @@
   "name": "blockchain-assignments",
   "version": "2.0.0",
   "private": true,
-  "description": "Assignment 1 and Codex-generated Assignment 2 in separate folders",
+  "description": "Assignment 1 and Assignment 2 in separate folders",
   "scripts": {
     "start": "npm --prefix blockchain-assignment2 start",
     "start:1": "npm --prefix blockchain-assignment1 start",
